@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberQuant Design System</title>
+    <link rel="stylesheet" href="universal.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            padding: 2rem;
+            background-color: var(--background-dark);
+            color: #fff;
+            font-family: var(--font-primary);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1, h2 {
+            font-family: var(--font-cyber);
+            color: var(--primary-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            margin-top: 3rem;
+            border-bottom: 1px solid rgba(6, 245, 248, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        h1 { font-size: 2.5rem; margin-top: 0; }
+        h2 { font-size: 1.5rem; }
+
+        .component-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 2rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            align-items: center;
+        }
+
+        .component-row:last-child { border-bottom: none; }
+
+        .preview-col {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .class-col {
+            font-family: monospace;
+            color: var(--secondary-accent);
+            font-size: 0.9rem;
+        }
+
+        .note-col {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .badge {
+            background: rgba(6, 245, 248, 0.1);
+            color: var(--primary-accent);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(6, 245, 248, 0.3);
+            margin-right: 0.5rem;
+            display: inline-block;
+            margin-bottom: 0.25rem;
+            font-family: monospace;
+            font-size: 0.8rem;
+        }
+
+        /* Color Swatch */
+        .swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 1rem;
+        }
+        
+        /* Alerts */
+        .cybr-alert {
+            padding: 1rem;
+            border-left: 4px solid;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0 4px 4px 0;
+            margin-bottom: 0.5rem;
+            width: 100%;
+        }
+        .cybr-alert.info { border-color: var(--primary-accent); }
+        .cybr-alert.warning { border-color: #FFA500; color: #FFA500; }
+        .cybr-alert.error { border-color: var(--negative-accent); color: var(--negative-accent); }
+
+        /* Tabs */
+        .cybr-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+        .cybr-tab {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .cybr-tab:hover { color: #fff; }
+        .cybr-tab.active {
+            color: var(--primary-accent);
+            border-bottom-color: var(--primary-accent);
+            font-family: var(--font-cyber);
+        }
+
+        .spacer { height: 1rem; }
+    </style>
+</head>
+<body>
+
+    <h1>CyberQuant Design System</h1>
+
+    <!-- BUTTONS SECTION -->
+    <h2>01 // Interactive Buttons & Permutations</h2>
+    <p class="text-secondary" style="margin-bottom: 1rem;">Core button styles and mixed class variations.</p>
+
+    <!-- Standard Variants -->
+    <div class="component-row">
+        <div class="preview-col">
+            <button class="cybr-btn" data-text="DEFAULT">DEFAULT</button>
+            <button class="cybr-btn action" data-text="ACTION">ACTION</button>
+            <button class="cybr-btn toggle" data-text="TOGGLE">TOGGLE</button>
+        </div>
+        <div class="class-col">
+            <div><span class="badge">.cybr-btn</span></div>
+            <div><span class="badge">.action</span></div>
+            <div><span class="badge">.toggle</span></div>
+        </div>
+        <div class="note-col">Standard variants: Base, Primary (Cyan), Secondary (Pink).</div>
+    </div>
+
+    <!-- Status Variants -->
+    <div class="component-row">
+        <div class="preview-col">
+            <button class="cybr-btn btn-positive" data-text="CONFIRM">CONFIRM</button>
+            <button class="cybr-btn btn-negative" data-text="CANCEL">CANCEL</button>
+            <button class="cybr-btn toggle active" data-text="ACTIVE">ACTIVE</button>
+            <button class="cybr-btn" disabled data-text="DISABLED">DISABLED</button>
+        </div>
+        <div class="class-col">
+            <span class="badge">.btn-positive</span>
+            <span class="badge">.btn-negative</span>
+            <span class="badge">.active</span>
+            <span class="badge">:disabled</span>
+        </div>
+        <div class="note-col">State-based colors and interactions.</div>
+    </div>
+
+    <!-- State Changing Buttons (Dashboard/Bot Lab Style) -->
+    <div class="component-row">
+        <div class="preview-col">
+            <div style="display: flex; gap: 4px; background: rgba(255,255,255,0.05); padding: 4px; border-radius: 4px;">
+                <button class="cybr-btn toggle active" data-text="24H">24H</button>
+                <button class="cybr-btn toggle" data-text="7D">7D</button>
+                <button class="cybr-btn toggle" data-text="30D">30D</button>
+            </div>
+            <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                <button class="cybr-btn action glow" data-text="START BOT">START BOT</button>
+                <button class="cybr-btn btn-negative" data-text="STOP" style="opacity: 0.5;">STOP</button>
+            </div>
+        </div>
+        <div class="class-col">
+            <div style="margin-bottom: 0.5rem;"><span class="badge">.cybr-btn.toggle.active</span></div>
+            <div style="margin-bottom: 0.5rem;"><span class="badge">.cybr-btn.toggle</span></div>
+            <div><span class="badge">.cybr-btn.action.glow</span></div>
+        </div>
+        <div class="note-col">
+            <strong>State Toggles:</strong> Used in Dashboard for timeframes.<br>
+            <strong>Control Group:</strong> Bot Lab start/stop states.
+        </div>
+    </div>
+
+    <!-- Advanced Button Permutations -->
+    <div class="component-row">
+        <div class="preview-col">
+            <!-- Ghost Positive -->
+            <button class="cybr-btn text-positive font-mono" style="border: 1px solid var(--positive-accent); background: transparent;" data-text="VERIFIED">VERIFIED</button>
+            
+            <!-- Cyber Negative Glow -->
+            <button class="cybr-btn font-cyber text-negative glow" data-text="TERMINATE" style="letter-spacing: 2px;">TERMINATE</button>
+            
+            <!-- Tiny Tag Button -->
+            <button class="cybr-btn text-secondary" style="font-size: 0.6rem; padding: 1px 6px; border-color: var(--text-secondary);" data-text="v1.0.4">v1.0.4</button>
+        </div>
+        <div class="class-col">
+            <div style="margin-bottom: 0.25rem;"><span class="badge">Ghost</span> + <span class="badge">Positive</span> + <span class="badge">Mono</span></div>
+            <div style="margin-bottom: 0.25rem;"><span class="badge">Cyber</span> + <span class="badge">Negative</span> + <span class="badge">Glow</span></div>
+            <div><span class="badge">Tiny Utility</span></div>
+        </div>
+        <div class="note-col">
+            High-contrast and utility variations for specific UI contexts.
+        </div>
+    </div>
+
+    <!-- Button Permutations (Mixed Classes) -->
+    <div class="component-row">
+        <div class="preview-col">
+            <!-- Mono Font Button -->
+            <button class="cybr-btn font-mono" data-text="DIGITAL">DIGITAL</button>
+            
+            <!-- Cyber Font Button with Glow -->
+            <button class="cybr-btn action font-cyber glow" data-text="GLOW BTN">GLOW BTN</button>
+            
+            <!-- Outlined/Ghost style manually -->
+            <button class="cybr-btn text-accent" style="border: 1px solid var(--secondary-accent); background: transparent;" data-text="GHOST">GHOST</button>
+            
+            <!-- Small Button -->
+            <button class="cybr-btn action" data-text="SMALL" style="padding: 2px 8px; font-size: 0.7rem;">SMALL</button>
+        </div>
+        <div class="class-col">
+            <div><span class="badge">.cybr-btn</span> + <span class="badge">.font-mono</span></div>
+            <div><span class="badge">.cybr-btn.action</span> + <span class="badge">.font-cyber</span> + <span class="badge">.glow</span></div>
+            <div><span class="badge">.cybr-btn</span> + inline style</div>
+        </div>
+        <div class="note-col">Buttons can accept font and utility classes for custom looks.</div>
+    </div>
+
+    <!-- TYPOGRAPHY & EFFECTS -->
+    <h2>02 // Typography & Effect Combinations</h2>
+
+    <div class="component-row">
+        <div class="preview-col">
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <span class="font-cyber text-primary" style="font-size: 1.5rem;">CYBER HEADER</span>
+                <span class="font-primary text-secondary">Standard readable body text.</span>
+                <span class="font-mono text-accent">DATA_VALUE_01</span>
+            </div>
+        </div>
+        <div class="class-col">
+            <div><span class="badge">.font-cyber</span> <span class="badge">.text-primary</span></div>
+            <div><span class="badge">.font-primary</span> <span class="badge">.text-secondary</span></div>
+            <div><span class="badge">.font-mono</span> <span class="badge">.text-accent</span></div>
+        </div>
+        <div class="note-col">The three core font families combined with color utilities.</div>
+    </div>
+
+    <!-- Complex Text Effects -->
+    <div class="component-row">
+        <div class="preview-col">
+            <!-- Glow + Cyber -->
+            <span class="font-cyber text-primary glow" style="font-size: 2rem; margin-right: 2rem;">NEON</span>
+            
+            <!-- Glitch + Mono + Negative -->
+            <span class="glitch-hover font-mono text-negative" data-text="CRITICAL ERROR" style="font-size: 1.2rem; cursor: pointer;">CRITICAL ERROR</span>
+            
+            <!-- Underline decoration -->
+            <span class="text-secondary" style="border-bottom: 1px dashed var(--primary-accent); margin-left: 2rem;">Underlined Info</span>
+        </div>
+        <div class="class-col">
+            <div><span class="badge">.font-cyber</span> + <span class="badge">.glow</span></div>
+            <div><span class="badge">.glitch-hover</span> + <span class="badge">.font-mono</span> + <span class="badge">.text-negative</span></div>
+        </div>
+        <div class="note-col">Stacking effects: Glow for static emphasis, Glitch for interactive warnings.</div>
+    </div>
+
+    <!-- COLORS -->
+    <h2>03 // Color Palette</h2>
+    <div class="component-row">
+        <div class="preview-col">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <div style="text-align: center;"><div class="swatch" style="background: var(--primary-accent)"></div><br><span class="badge">.text-primary</span></div>
+                <div style="text-align: center;"><div class="swatch" style="background: var(--secondary-accent)"></div><br><span class="badge">.text-accent</span></div>
+                <div style="text-align: center;"><div class="swatch" style="background: var(--positive-accent)"></div><br><span class="badge">.text-positive</span></div>
+                <div style="text-align: center;"><div class="swatch" style="background: var(--negative-accent)"></div><br><span class="badge">.text-negative</span></div>
+                <div style="text-align: center;"><div class="swatch" style="background: var(--text-secondary)"></div><br><span class="badge">.text-secondary</span></div>
+            </div>
+        </div>
+        <div class="class-col">
+            <span class="badge">--primary-accent</span>
+            <span class="badge">--secondary-accent</span>
+            <span class="badge">--positive-accent</span>
+            <span class="badge">--negative-accent</span>
+        </div>
+        <div class="note-col">Core CSS variables and their text utility classes.</div>
+    </div>
+
+    <!-- LAYOUT & PERMUTATIONS -->
+    <h2>04 // Components & Compositions</h2>
+
+    <!-- Card with Table -->
+    <div class="component-row" style="align-items: start;">
+        <div class="preview-col" style="width: 100%; display: block;">
+            
+            <div class="cybr-card">
+                <div class="cybr-card-header">
+                    <h3 class="cybr-card-title font-cyber text-primary glow">MARKET DATA</h3>
+                    <button class="cybr-btn toggle" data-text="REFRESH" style="font-size: 0.7rem; padding: 2px 8px;">REFRESH</button>
+                </div>
+                
+                <table class="cybr-table" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th class="text-secondary font-mono">ASSET</th>
+                            <th class="text-secondary font-mono text-right">PRICE</th>
+                            <th class="text-secondary font-mono text-right">24H</th>
+                            <th class="text-secondary font-mono text-center">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-mono font-bold">BTC-USD</td>
+                            <td class="font-mono text-right">94,230.50</td>
+                            <td class="font-mono text-right text-positive">+2.4%</td>
+                            <td class="text-center"><button class="cybr-btn btn-positive" data-text="BUY" style="font-size: 0.6rem; padding: 2px 6px;">BUY</button></td>
+                        </tr>
+                        <tr>
+                            <td class="font-mono font-bold">ETH-USD</td>
+                            <td class="font-mono text-right">3,120.00</td>
+                            <td class="font-mono text-right text-negative">-1.2%</td>
+                            <td class="text-center"><button class="cybr-btn btn-negative" data-text="SELL" style="font-size: 0.6rem; padding: 2px 6px;">SELL</button></td>
+                        </tr>
+                        <tr>
+                            <td class="font-mono font-bold">SOL-USD</td>
+                            <td class="font-mono text-right">145.20</td>
+                            <td class="font-mono text-right text-positive">+5.8%</td>
+                            <td class="text-center"><button class="cybr-btn btn-positive" data-text="BUY" style="font-size: 0.6rem; padding: 2px 6px;">BUY</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+        <div class="class-col">
+            <div style="margin-bottom: 0.5rem;"><span class="badge">.cybr-card</span> (Container)</div>
+            <div style="margin-bottom: 0.5rem;"><span class="badge">.cybr-table</span> (Inside Card)</div>
+            <div><span class="badge">.cybr-btn</span> (Small variants inside table)</div>
+        </div>
+        <div class="note-col">
+            <strong>Composition Example:</strong><br>
+            A data table nested inside a card.<br>
+            Note the use of small buttons and font-mono for data cells.<br>
+            Headers use flexbox for alignment.
+        </div>
+    </div>
+
+    <!-- Form Composition (Fixed Alignment) -->
+    <div class="component-row">
+        <div class="preview-col" style="width: 100%; display: block;">
+            <div class="cybr-card">
+                <div class="cybr-card-header">
+                    <h3 class="cybr-card-title">EXECUTION SETTINGS</h3>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.5rem;">
+                    <div style="display: flex; flex-direction: column;">
+                        <label class="font-mono text-secondary" style="font-size: 0.8rem; margin-bottom: 0.5rem;">ENTRY SIZE (USD)</label>
+                        <input type="number" class="cybr-input" placeholder="1000" style="width: 100%;">
+                    </div>
+                    <div style="display: flex; flex-direction: column;">
+                        <label class="font-mono text-secondary" style="font-size: 0.8rem; margin-bottom: 0.5rem;">LEVERAGE</label>
+                        <div style="display: flex; align-items: center; gap: 1rem; height: 100%;">
+                            <input type="range" min="1" max="50" value="10" style="flex-grow: 1;">
+                            <span class="font-mono text-primary font-bold" style="min-width: 3ch;">10x</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+                    <button class="cybr-btn" data-text="RESET">RESET</button>
+                    <button class="cybr-btn action glow" data-text="EXECUTE STRATEGY">EXECUTE STRATEGY</button>
+                </div>
+            </div>
+        </div>
+        <div class="class-col">
+            <div><span class="badge">.cybr-input</span></div>
+            <div><span class="badge">input[type="range"]</span></div>
+            <div><span class="badge">.cybr-btn.action.glow</span></div>
+        </div>
+        <div class="note-col">
+            <strong>Form Composition:</strong><br>
+            Grid layout for inputs with 2rem gap.<br>
+            Action button with glow effect for emphasis.<br>
+            Mono font labels for technical feel.
+        </div>
+    </div>
+
+    <!-- ADVANCED UI MODULES (New Section) -->
+    <h2>05 // Advanced UI Modules & Alerts</h2>
+
+    <!-- Search / Input Group -->
+    <div class="component-row">
+        <div class="preview-col" style="width: 100%;">
+            <div style="display: flex; gap: 0.5rem; width: 100%; max-width: 500px;">
+                <input type="text" class="cybr-input" placeholder="Search Assets..." style="flex-grow: 1;">
+                <button class="cybr-btn action" data-text="SEARCH">SEARCH</button>
+            </div>
+        </div>
+        <div class="class-col">
+            <span class="badge">Input Group</span>
+        </div>
+        <div class="note-col">
+            Flexbox combination of Input + Button.
+        </div>
+    </div>
+
+    <!-- Tab Interface -->
+    <div class="component-row">
+        <div class="preview-col" style="width: 100%;">
+            <div style="width: 100%;">
+                <div class="cybr-tabs">
+                    <div class="cybr-tab active">MARKET</div>
+                    <div class="cybr-tab">LIMIT</div>
+                    <div class="cybr-tab">STOP</div>
+                </div>
+                <div style="padding: 1rem; border: 1px dashed rgba(255,255,255,0.1);">
+                    <span class="text-secondary font-mono">Tab Content Area...</span>
+                </div>
+            </div>
+        </div>
+        <div class="class-col">
+            <span class="badge">.cybr-tabs</span>
+            <span class="badge">.cybr-tab.active</span>
+        </div>
+        <div class="note-col">
+            Tab navigation pattern with active state styling.
+        </div>
+    </div>
+
+    <!-- Alerts & Notifications -->
+    <div class="component-row">
+        <div class="preview-col" style="width: 100%; flex-direction: column; align-items: start;">
+            <div class="cybr-alert info">
+                <strong class="font-cyber">INFO:</strong> System operational. Connection stable.
+            </div>
+            <div class="cybr-alert warning">
+                <strong class="font-cyber">WARNING:</strong> High latency detected (150ms).
+            </div>
+            <div class="cybr-alert error">
+                <strong class="font-cyber">ERROR:</strong> Insufficient margin for trade.
+            </div>
+        </div>
+        <div class="class-col">
+            <div><span class="badge">.cybr-alert.info</span></div>
+            <div><span class="badge">.cybr-alert.warning</span></div>
+            <div><span class="badge">.cybr-alert.error</span></div>
+        </div>
+        <div class="note-col">
+            Contextual feedback messages for user actions.
+        </div>
+    </div>
+
+    <!-- Status Indicators -->
+    <div class="component-row">
+        <div class="preview-col">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div style="width: 8px; height: 8px; background: var(--positive-accent); border-radius: 50%; box-shadow: 0 0 5px var(--positive-accent);"></div>
+                <span class="font-mono text-positive">ONLINE</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div style="width: 8px; height: 8px; background: #FFA500; border-radius: 50%;"></div>
+                <span class="font-mono" style="color: #FFA500;">SYNCING</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <div style="width: 8px; height: 8px; background: var(--text-secondary); border-radius: 50%;"></div>
+                <span class="font-mono text-secondary">OFFLINE</span>
+            </div>
+        </div>
+        <div class="class-col">
+            <span class="badge">Status Indicators</span>
+        </div>
+        <div class="note-col">
+            Simple flex layouts for connection/system status.
+        </div>
+    </div>
+
+    <!-- SCRIPT FOR RANDOM GLITCH -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const glitchElements = document.querySelectorAll('.cybr-btn, .glitch-hover');
+            
+            glitchElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    for (let i = 0; i <= 5; i++) {
+                        // Random slice parameters matched to CyberButton.tsx
+                        const r1 = Math.random() * 100;
+                        const r2 = Math.random() * -10;
+                        const r3 = Math.random() * 100;
+                        const exactInset = `inset(${r1}% ${r2}px ${r3}% 0)`;
+                        
+                        el.style.setProperty(`--slice-${i}`, exactInset);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
