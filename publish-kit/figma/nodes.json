@@ -1,0 +1,99 @@
+{
+  "name": "Cyberpunk Design Language",
+  "type": "FRAME",
+  "document": {
+    "id": "0:0",
+    "name": "Cyberpunk Design Language",
+    "type": "FRAME",
+    "children": [
+      {
+        "id": "1:1",
+        "name": "Button",
+        "type": "INSTANCE",
+        "component": "button",
+        "source": "components/button.svg",
+        "description": "cybr-button \u2014 import button.svg into this frame"
+      },
+      {
+        "id": "1:2",
+        "name": "Card",
+        "type": "INSTANCE",
+        "component": "card",
+        "source": "components/card.svg",
+        "description": "cybr-card \u2014 import card.svg into this frame"
+      },
+      {
+        "id": "1:3",
+        "name": "Input",
+        "type": "INSTANCE",
+        "component": "input",
+        "source": "components/input.svg",
+        "description": "cybr-input \u2014 import input.svg into this frame"
+      },
+      {
+        "id": "1:4",
+        "name": "Table",
+        "type": "INSTANCE",
+        "component": "table",
+        "source": "components/table.svg",
+        "description": "cybr-table \u2014 import table.svg into this frame"
+      },
+      {
+        "id": "1:5",
+        "name": "Range",
+        "type": "INSTANCE",
+        "component": "range",
+        "source": "components/range.svg",
+        "description": "cybr-range \u2014 import range.svg into this frame"
+      },
+      {
+        "id": "1:6",
+        "name": "Alert",
+        "type": "INSTANCE",
+        "component": "alert",
+        "source": "components/alert.svg",
+        "description": "cybr-alert \u2014 import alert.svg into this frame"
+      },
+      {
+        "id": "1:7",
+        "name": "Tabs",
+        "type": "INSTANCE",
+        "component": "tabs",
+        "source": "components/tabs.svg",
+        "description": "cybr-tabs \u2014 import tabs.svg into this frame"
+      },
+      {
+        "id": "1:8",
+        "name": "Status",
+        "type": "INSTANCE",
+        "component": "status",
+        "source": "components/status.svg",
+        "description": "cybr-status \u2014 import status.svg into this frame"
+      },
+      {
+        "id": "1:9",
+        "name": "Badge",
+        "type": "INSTANCE",
+        "component": "badge",
+        "source": "components/badge.svg",
+        "description": "cybr-badge \u2014 import badge.svg into this frame"
+      },
+      {
+        "id": "1:10",
+        "name": "Typography",
+        "type": "INSTANCE",
+        "component": "typography",
+        "source": "components/typography.svg",
+        "description": "cybr-typography \u2014 import typography.svg into this frame"
+      },
+      {
+        "id": "1:11",
+        "name": "Glitch",
+        "type": "INSTANCE",
+        "component": "glitch",
+        "source": "components/glitch.svg",
+        "description": "cybr-glitch \u2014 import glitch.svg into this frame"
+      }
+    ]
+  }
+}

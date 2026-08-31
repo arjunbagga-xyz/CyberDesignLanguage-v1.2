@@ -1,0 +1,35 @@
+/* Cyberpunk Design Language — token layer.
+   AUTO-GENERATED from tokens/tokens.json by scripts/generate_tokens_css.py.
+   Edit the JSON, then re-run the script. Do not hand-edit this file. */
+
+:root {
+    --background-dark: #0A0A0A;
+    --background-light: #1A1A1A;
+    --text-primary: #E6F7F7;
+    --text-secondary: #A8B2B2;
+    --primary-accent: #06F5F8;
+    --secondary-accent: #F96FBA;
+    --positive-accent: #39FF14;
+    --negative-accent: #FF3131;
+    --warning-accent: #FFA500;
+    --border-color: rgba(249, 111, 186, 0.4);
+    --glow-color: rgba(249, 111, 186, 0.2);
+    --secondary-glow-color: rgba(6, 245, 248, 0.2);
+    --scrollbar-thumb: #555555;
+    --font-primary: Exo 2, sans-serif;
+    --font-cyber: CyberwayRiders, sans-serif;
+    --font-digital: DSDigital, sans-serif;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.25rem;
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --border-radius: 4px;
+    --slice-1: inset(80% -6px 0 0);
+    --slice-2: inset(50% -6px 30% 0);
+    --slice-3: inset(10% -6px 85% 0);
+    --slice-4: inset(40% -6px 43% 0);
+    --slice-5: inset(80% -6px 5% 0);
+}

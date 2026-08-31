@@ -1,0 +1,137 @@
+{
+  "name": "Cyberpunk Design Language \u2014 Variables",
+  "version": "1.0.0",
+  "format": "figma-variables-import",
+  "collections": [
+    {
+      "name": "Color",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "background/dark",
+          "type": "color",
+          "value": "#0A0A0A"
+        },
+        {
+          "name": "background/surface",
+          "type": "color",
+          "value": "#1A1A1A"
+        },
+        {
+          "name": "text/primary",
+          "type": "color",
+          "value": "#E6F7F7"
+        },
+        {
+          "name": "text/secondary",
+          "type": "color",
+          "value": "#A8B2B2"
+        },
+        {
+          "name": "accent/primary-cyan",
+          "type": "color",
+          "value": "#06F5F8"
+        },
+        {
+          "name": "accent/secondary-magenta",
+          "type": "color",
+          "value": "#F96FBA"
+        },
+        {
+          "name": "accent/positive",
+          "type": "color",
+          "value": "#39FF14"
+        },
+        {
+          "name": "accent/negative",
+          "type": "color",
+          "value": "#FF3131"
+        },
+        {
+          "name": "accent/warning",
+          "type": "color",
+          "value": "#FFA500"
+        },
+        {
+          "name": "border/default",
+          "type": "color",
+          "value": "rgba(249,111,186,0.40)"
+        },
+        {
+          "name": "glow/primary",
+          "type": "color",
+          "value": "rgba(6,245,248,0.20)"
+        },
+        {
+          "name": "glow/secondary",
+          "type": "color",
+          "value": "rgba(249,111,186,0.20)"
+        }
+      ]
+    },
+    {
+      "name": "Font",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "family/primary",
+          "type": "string",
+          "value": "Exo 2"
+        },
+        {
+          "name": "family/cyber",
+          "type": "string",
+          "value": "Cyberway Riders"
+        },
+        {
+          "name": "family/digital",
+          "type": "string",
+          "value": "Digital-7"
+        }
+      ]
+    },
+    {
+      "name": "Dimension",
+      "modes": [
+        "Default"
+      ],
+      "variables": [
+        {
+          "name": "spacing/xs",
+          "type": "float",
+          "value": 4
+        },
+        {
+          "name": "spacing/sm",
+          "type": "float",
+          "value": 8
+        },
+        {
+          "name": "spacing/md",
+          "type": "float",
+          "value": 16
+        },
+        {
+          "name": "spacing/lg",
+          "type": "float",
+          "value": 24
+        },
+        {
+          "name": "radius/card",
+          "type": "float",
+          "value": 4
+        },
+        {
+          "name": "radius/control",
+          "type": "float",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "source": "tokens/tokens.json (W3C Design Tokens format) v1.0.0"
+}

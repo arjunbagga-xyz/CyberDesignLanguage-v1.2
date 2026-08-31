@@ -1,0 +1,316 @@
+/* CyberQuant Universal CSS */
+
+/* Imports */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&display=swap');
+
+/* Font Definitions */
+@font-face {
+    font-family: 'CyberwayRiders';
+    src: url('fonts/Cyberway Riders.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'DSDigital';
+    src: url('fonts/digital-7.ttf') format('truetype');
+}
+
+/* CSS Variables */
+:root {
+    /* Color Palette */
+    --background-dark: #0A0A0A;
+    --background-light: #1A1A1A;
+    --text-primary: #E6F7F7;
+    --text-secondary: #A8B2B2;
+    --secondary-accent: #F96FBA;
+    --primary-accent: #06F5F8;
+    --positive-accent: #39FF14;
+    --negative-accent: #FF3131;
+    --border-color: rgba(249, 111, 186, 0.4);
+    --glow-color: rgba(249, 111, 186, 0.2);
+    --secondary-glow-color: rgba(6, 245, 248, 0.2);
+
+    /* Typography */
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-primary: 'Exo 2', sans-serif;
+    --font-cyber: 'CyberwayRiders', sans-serif;
+    --font-digital: 'DSDigital', sans-serif;
+
+    /* Spacing & Sizing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --border-radius: 4px;
+
+    /* Glitch Animation Variables */
+    --slice-1: inset(80% -6px 0 0);
+    --slice-2: inset(50% -6px 30% 0);
+    --slice-3: inset(10% -6px 85% 0);
+    --slice-4: inset(40% -6px 43% 0);
+    --slice-5: inset(80% -6px 5% 0);
+}
+
+/* Base Styles */
+body {
+    background-color: var(--background-dark);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    margin: 0;
+    padding: 0;
+}
+
+/* Typography Utilities */
+.text-positive { color: var(--positive-accent); }
+.text-negative { color: var(--negative-accent); }
+.text-primary { color: var(--primary-accent); }
+.text-secondary { color: var(--text-secondary); }
+.text-accent { color: var(--secondary-accent); }
+
+.font-mono {
+    font-family: var(--font-digital) !important;
+    letter-spacing: 1px;
+}
+
+.font-cyber {
+    font-family: var(--font-cyber) !important;
+}
+
+/* Global Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+    background: var(--primary-accent);
+}
+
+/* Component: Cyber Button */
+.cybr-btn {
+    position: relative;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 0;
+    outline: none;
+    cursor: pointer;
+    margin: 0.25rem;
+    transition: all 0.2s;
+    font-family: var(--font-primary);
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.cybr-btn::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    --slice-0: inset(50% 50% 50% 50%);
+    clip-path: var(--slice-0);
+    pointer-events: none;
+}
+
+.cybr-btn:hover::after, .cybr-btn.glitch-active::after {
+    animation: 1s glitch-1 steps(2, end) infinite;
+}
+
+/* Button Variants */
+.cybr-btn.toggle {
+    background: linear-gradient(45deg, transparent 5%, var(--primary-accent) 5%);
+    box-shadow: 6px 0px 0px var(--secondary-accent);
+    color: var(--secondary-accent);
+}
+
+.cybr-btn.toggle:hover, .cybr-btn.toggle.active {
+    color: var(--primary-accent);
+    font-weight: bold;
+    background: linear-gradient(45deg, transparent 5%, var(--secondary-accent) 5%);
+    box-shadow: 6px 0px 0px var(--primary-accent);
+}
+
+.cybr-btn.action, .cybr-btn-cyber {
+    background: linear-gradient(45deg, transparent 5%, var(--secondary-accent) 5%);
+    box-shadow: 6px 0px 0px var(--primary-accent);
+    color: var(--primary-accent);
+    font-family: var(--font-cyber) !important;
+}
+
+.cybr-btn.action:hover {
+    font-size: 1rem; /* slightly larger on hover */
+}
+
+.cybr-btn.btn-positive {
+    background: linear-gradient(45deg, transparent 5%, var(--positive-accent) 5%);
+    box-shadow: 6px 0px 0px var(--positive-accent);
+    color: var(--background-dark);
+    font-weight: bold;
+}
+
+.cybr-btn.btn-negative {
+    background: linear-gradient(45deg, transparent 5%, var(--negative-accent) 5%);
+    box-shadow: 6px 0px 0px var(--negative-accent);
+    color: var(--background-dark);
+    font-weight: bold;
+}
+
+/* Component: Cyber Card */
+.cybr-card {
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 0 10px var(--glow-color);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.cybr-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.cybr-card-title {
+    font-size: 1.5rem;
+    color: var(--primary-accent);
+    text-transform: uppercase;
+    font-family: var(--font-digital);
+    letter-spacing: 0.1em;
+    margin: 0;
+}
+
+/* Component: Cyber Input */
+.cybr-input {
+    width: 100%;
+    background-color: var(--background-dark);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 0.75rem;
+    border-radius: 2px;
+    color: var(--text-primary);
+    font-family: var(--font-digital);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.cybr-input:focus {
+    border-color: var(--primary-accent);
+    box-shadow: 0 0 5px var(--secondary-glow-color);
+}
+
+/* Component: Cyber Table */
+.cybr-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.cybr-table th {
+    padding: 0.5rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--glow-color);
+    font-weight: normal;
+}
+
+.cybr-table td {
+    padding: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cybr-table tr:hover td {
+    background-color: rgba(249, 111, 186, 0.05);
+}
+
+/* Range Slider */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--background-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    outline: none;
+    transition: box-shadow 0.2s;
+}
+
+input[type="range"]:focus {
+    box-shadow: 0 0 8px var(--secondary-glow-color);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: var(--primary-accent);
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--secondary-glow-color);
+    border: 2px solid var(--background-dark);
+}
+
+/* Glitch Animation Keyframes */
+@keyframes glitch-1 {
+    0% { clip-path: var(--slice-1); transform: translate(-20px, -10px); }
+    10% { clip-path: var(--slice-3); transform: translate(10px, 10px); }
+    20% { clip-path: var(--slice-1); transform: translate(-10px, 10px); }
+    30% { clip-path: var(--slice-3); transform: translate(0px, 5px); }
+    40% { clip-path: var(--slice-2); transform: translate(-5px, 0px); }
+    50% { clip-path: var(--slice-3); transform: translate(5px, 0px); }
+    60% { clip-path: var(--slice-4); transform: translate(5px, 10px); }
+    70% { clip-path: var(--slice-2); transform: translate(-10px, 10px); }
+    80% { clip-path: var(--slice-5); transform: translate(20px, -10px); }
+    90% { clip-path: var(--slice-1); transform: translate(-10px, 0px); }
+    100% { clip-path: var(--slice-1); transform: translate(0); }
+}
+
+/* Glitch Hover Utility */
+.glitch-hover {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-hover::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    --slice-0: inset(50% 50% 50% 50%);
+    clip-path: var(--slice-0);
+    pointer-events: none;
+}
+
+.glitch-hover:hover::after {
+    animation: 1s glitch-1 steps(2, end) infinite;
+}
+
+.glitch-hover:hover {
+    text-shadow: 0 0 3px currentColor, 0 0 6px currentColor;
+}
+
+.glow {
+    text-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+}

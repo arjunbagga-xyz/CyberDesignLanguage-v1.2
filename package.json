@@ -1,0 +1,57 @@
+{
+  "name": "cyberpunk-design-language",
+  "version": "1.0.0",
+  "description": "A neon-cyber UI design system for trading, Web3, dashboards, agents and generative UI. Dark-first, glitch-animated, framework-agnostic CSS.",
+  "keywords": [
+    "cyberpunk",
+    "design-system",
+    "design-tokens",
+    "ui-kit",
+    "dark-theme",
+    "neon",
+    "glitch",
+    "trading-ui",
+    "web3",
+    "dashboard",
+    "agent-ui",
+    "genui",
+    "css"
+  ],
+  "homepage": "https://github.com/<you>/cyberpunk-design-language",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/<you>/cyberpunk-design-language.git"
+  },
+  "bugs": {
+    "url": "https://github.com/<you>/cyberpunk-design-language/issues"
+  },
+  "license": "MIT",
+  "author": "CyberQuant",
+  "main": "css/cyberpunk.css",
+  "style": "css/cyberpunk.css",
+  "files": [
+    "css",
+    "tokens",
+    "components",
+    "examples",
+    "fonts",
+    "README.md",
+    "LICENSE",
+    "FONTS.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": "./css/cyberpunk.css",
+    "./css": "./css/cyberpunk.css",
+    "./tokens": "./tokens/tokens.json",
+    "./catalog": "./components/catalog.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build:tokens": "python3 scripts/generate_tokens_css.py",
+    "build:css": "python3 scripts/build_css.py",
+    "build": "python3 scripts/generate_tokens_css.py && python3 scripts/build_css.py"
+  }
+}

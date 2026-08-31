@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyberpunk DL — App Dashboard Example</title>
+<!-- Plug-and-play: one file. Swap the two <link> lines below for npm/import if you prefer. -->
+<link rel="stylesheet" href="../css/cyberpunk.css">
+<style>
+  /* Local-only: point the bundled fonts at the package's top-level fonts/ folder
+     (on the CDN the CSS resolves these relative to itself). Remove if you host the
+     fonts next to the CSS instead. */
+  @font-face { font-family: 'CyberwayRiders'; src: url('../fonts/Cyberway Riders.otf') format('opentype'); }
+  @font-face { font-family: 'DSDigital'; src: url('../fonts/digital-7.ttf') format('truetype'); }
+  body { padding: 2rem; max-width: 1100px; margin: 0 auto; }
+  h1 { font-family: var(--font-cyber); color: var(--primary-accent); text-transform: uppercase; letter-spacing: 2px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .stat { font-family: var(--font-digital); font-size: 2rem; }
+</style>
+</head>
+<body>
+  <h1>// NODE CONTROL</h1>
+
+  <div class="row" style="margin-bottom:1.5rem;">
+    <span class="cybr-status online">ONLINE</span>
+    <span class="cybr-status syncing">SYNCING</span>
+    <button class="cybr-btn toggle active" data-text="24H">24H</button>
+    <button class="cybr-btn toggle" data-text="7D">7D</button>
+    <button class="cybr-btn toggle" data-text="30D">30D</button>
+  </div>
+
+  <div class="grid">
+    <div class="cybr-card">
+      <div class="cybr-card-header">
+        <h3 class="cybr-card-title font-cyber text-primary glow">PORTFOLIO</h3>
+        <button class="cybr-btn toggle" data-text="REFRESH" style="font-size:.7rem;padding:2px 8px;">REFRESH</button>
+      </div>
+      <div class="stat text-positive">$128,402.11</div>
+      <div class="text-secondary font-mono">+4.2% / 24H</div>
+    </div>
+
+    <div class="cybr-card">
+      <div class="cybr-card-header">
+        <h3 class="cybr-card-title font-cyber text-primary glow">MARKET DATA</h3>
+      </div>
+      <table class="cybr-table">
+        <thead><tr><th class="font-mono">ASSET</th><th class="font-mono text-right">PRICE</th><th class="font-mono text-right">24H</th></tr></thead>
+        <tbody>
+          <tr><td class="font-mono">BTC-USD</td><td class="font-mono text-right">94,230.50</td><td class="font-mono text-right text-positive">+2.4%</td></tr>
+          <tr><td class="font-mono">ETH-USD</td><td class="font-mono text-right">3,120.00</td><td class="font-mono text-right text-negative">-1.2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cybr-card" style="margin-top:1.5rem;">
+    <div class="cybr-card-header"><h3 class="cybr-card-title">EXECUTE ORDER</h3></div>
+    <div style="display:flex;gap:.5rem;max-width:520px;margin-bottom:1rem;">
+      <input class="cybr-input" placeholder="Search Assets..." style="flex-grow:1;">
+      <button class="cybr-btn action" data-text="SEARCH">SEARCH</button>
+    </div>
+    <div class="row" style="justify-content:flex-end;">
+      <button class="cybr-btn" data-text="RESET">RESET</button>
+      <button class="cybr-btn btn-positive" data-text="BUY">BUY</button>
+      <button class="cybr-btn btn-negative" data-text="SELL">SELL</button>
+    </div>
+  </div>
+
+  <div class="cybr-alert warning" style="margin-top:1.5rem;">
+    <strong class="font-cyber">WARNING:</strong> Latency elevated (150ms). Orders may lag.
+  </div>
+</body>
+</html>

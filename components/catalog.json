@@ -1,0 +1,114 @@
+{
+  "$schema": "https://cyberpunk.design/schemas/component-catalog/v1",
+  "name": "Cyberpunk Design Language — Component Catalog",
+  "version": "1.0.0",
+  "description": "Structured, framework-agnostic spec for every component. Class names are the contract. Copy the HTML + add classes; tokens do the styling.",
+  "conventions": {
+    "glitchDriver": "Buttons and .glitch-hover need a data-text attribute equal to the visible text (used by the glitch ::after layer). The demo ships a JS snippet that randomizes --slice-* on mouseenter; the CSS animation also runs on :hover.",
+    "fonts": "Body=Exo 2 (Google Fonts). Display=CyberwayRiders (bundled OTF). Data=Digital-7 (bundled TTF, mapped to .font-mono).",
+    "reSkin": "Override any --token in :root or a scope; every component updates."
+  },
+  "components": [
+    {
+      "name": "Button",
+      "class": "cybr-btn",
+      "category": "action",
+      "description": "Signature cut-edge neon button with an optional glitch ::after layer. Transparent base, gradient + hard offset box-shadow give the 'cyber' edge.",
+      "modifiers": [".action", ".toggle", ".btn-positive", ".btn-negative", ".toggle.active", ":disabled", ".glow", ".font-cyber", ".font-mono"],
+      "variants": {
+        ".cybr-btn": "Default — outlined ghost, text-secondary on hover.",
+        ".cybr-btn.action": "Primary CTA — magenta gradient + cyan offset shadow, CyberwayRiders font.",
+        ".cybr-btn.toggle": "Segmented toggle — cyan gradient; .active swaps to magenta. Use in groups (timeframes, on/off).",
+        ".cybr-btn.btn-positive": "Confirm — neon-green gradient, dark text. For BUY/YES.",
+        ".cybr-btn.btn-negative": "Cancel/danger — neon-red gradient, dark text. For SELL/NO.",
+        ":disabled": "Dimmed, non-interactive."
+      },
+      "example": "<button class=\"cybr-btn action glow\" data-text=\"EXECUTE\">EXECUTE</button>",
+      "tokenRefs": ["--secondary-accent", "--primary-accent", "--positive-accent", "--negative-accent", "--border-radius"]
+    },
+    {
+      "name": "Card",
+      "class": "cybr-card",
+      "category": "container",
+      "description": "Surface panel with magenta border, glow shadow, padding. Pair with .cybr-card-header and .cybr-card-title for titled sections.",
+      "subcomponents": [".cybr-card-header", ".cybr-card-title"],
+      "example": "<div class=\"cybr-card\"><div class=\"cybr-card-header\"><h3 class=\"cybr-card-title font-cyber text-primary glow\">MARKET DATA</h3></div> ... </div>",
+      "tokenRefs": ["--background-light", "--border-color", "--glow-color", "--border-radius"]
+    },
+    {
+      "name": "Input",
+      "class": "cybr-input",
+      "category": "form",
+      "description": "Full-width text/number input, dark fill, magenta border, cyan glow on focus. Uses digital font for a readout feel.",
+      "example": "<input class=\"cybr-input\" placeholder=\"Search Assets...\">",
+      "tokenRefs": ["--background-dark", "--border-color", "--primary-accent", "--secondary-glow-color"]
+    },
+    {
+      "name": "Table",
+      "class": "cybr-table",
+      "category": "data",
+      "description": "Data table: uppercase muted headers, hairline row dividers, magenta tint on row hover. Use .font-mono on cells and .text-positive/.text-negative for value coloring.",
+      "example": "<table class=\"cybr-table\"><thead><tr><th>ASSET</th></tr></thead><tbody><tr><td class=\"font-mono\">BTC-USD</td></tr></tbody></table>",
+      "tokenRefs": ["--text-secondary", "--glow-color"]
+    },
+    {
+      "name": "Range Slider",
+      "class": "input[type=range]",
+      "category": "form",
+      "description": "Neon range with custom cyan thumb + glow. Global style (no class needed).",
+      "example": "<input type=\"range\" min=\"1\" max=\"50\" value=\"10\">",
+      "tokenRefs": ["--primary-accent", "--secondary-glow-color", "--border-color"]
+    },
+    {
+      "name": "Alert",
+      "class": "cybr-alert",
+      "category": "feedback",
+      "description": "Left-border contextual message. Extension component (not in original universal.css).",
+      "variants": {".cybr-alert.info": "cyan border", ".cybr-alert.warning": "amber border+text", ".cybr-alert.error": "red border+text"},
+      "example": "<div class=\"cybr-alert error\"><strong class=\"font-cyber\">ERROR:</strong> Insufficient margin.</div>",
+      "tokenRefs": ["--primary-accent", "--warning-accent", "--negative-accent"]
+    },
+    {
+      "name": "Tabs",
+      "class": "cybr-tabs",
+      "category": "navigation",
+      "description": "Tab strip with active underline. Extension component. Add .active to the selected .cybr-tab. Pair with a content panel.",
+      "subcomponents": [".cybr-tab", ".cybr-tab.active"],
+      "example": "<div class=\"cybr-tabs\"><div class=\"cybr-tab active\">MARKET</div><div class=\"cybr-tab\">LIMIT</div></div>",
+      "tokenRefs": ["--border-color", "--primary-accent", "--font-cyber"]
+    },
+    {
+      "name": "Status Indicator",
+      "class": "cybr-status",
+      "category": "feedback",
+      "description": "Dot + label for connection/system state. Extension component. Modifier sets dot color + glow.",
+      "variants": {".online": "neon green", ".syncing": "amber", ".offline": "grey", ".error": "neon red"},
+      "example": "<span class=\"cybr-status online\">ONLINE</span>",
+      "tokenRefs": ["--positive-accent", "--warning-accent", "--negative-accent", "--text-secondary"]
+    },
+    {
+      "name": "Badge",
+      "class": "cybr-badge",
+      "category": "data",
+      "description": "Small mono tag/chip for metadata (version, IDs). Extension component.",
+      "example": "<span class=\"cybr-badge\">v1.0.4</span>",
+      "tokenRefs": ["--primary-accent"]
+    },
+    {
+      "name": "Typography Utilities",
+      "class": ".font-cyber / .font-mono / .glow / .text-*",
+      "category": "utility",
+      "description": "Stackable helpers: .font-cyber (display), .font-mono (data/digital), .glow (neon text halo), .text-primary/.text-secondary/.text-accent/.text-positive/.text-negative (color).",
+      "example": "<span class=\"font-cyber text-primary glow\">NEON</span>",
+      "tokenRefs": ["--primary-accent", "--secondary-accent", "--positive-accent", "--negative-accent"]
+    },
+    {
+      "name": "Glitch Hover",
+      "class": ".glitch-hover",
+      "category": "effect",
+      "description": "Inline glitch effect for text. Needs data-text = visible text; animates on :hover (and via the demo JS for randomized slices).",
+      "example": "<span class=\"glitch-hover font-mono text-negative\" data-text=\"CRITICAL ERROR\">CRITICAL ERROR</span>",
+      "tokenRefs": ["--slice-1", "--slice-2", "--slice-3", "--slice-4", "--slice-5"]
+    }
+  ]
+}

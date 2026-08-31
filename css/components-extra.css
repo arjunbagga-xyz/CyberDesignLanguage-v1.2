@@ -1,0 +1,77 @@
+/* Cyberpunk Design Language — extension components.
+   These live in the original demo.html but were NOT in universal.css.
+   Extracted here so the design system ships them out of the box.
+   All values reference the token layer (css/tokens.css). */
+
+/* ===== Alerts / Notifications ===== */
+.cybr-alert {
+    padding: 1rem;
+    border-left: 4px solid;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 0.5rem;
+    width: 100%;
+}
+.cybr-alert.info    { border-color: var(--primary-accent); }
+.cybr-alert.warning { border-color: var(--warning-accent); color: var(--warning-accent); }
+.cybr-alert.error   { border-color: var(--negative-accent); color: var(--negative-accent); }
+
+/* ===== Tabs ===== */
+.cybr-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+.cybr-tab {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+.cybr-tab:hover { color: #fff; }
+.cybr-tab.active {
+    color: var(--primary-accent);
+    border-bottom-color: var(--primary-accent);
+    font-family: var(--font-cyber);
+}
+
+/* ===== Status indicator (dot + label) ===== */
+/* Usage: <span class="cybr-status online">ONLINE</span> */
+.cybr-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-digital);
+    letter-spacing: 1px;
+    font-size: var(--font-size-sm);
+}
+.cybr-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+}
+.cybr-status.online  { color: var(--positive-accent); }
+.cybr-status.online::before  { background: var(--positive-accent); box-shadow: 0 0 5px var(--positive-accent); }
+.cybr-status.syncing { color: var(--warning-accent); }
+.cybr-status.syncing::before { background: var(--warning-accent); }
+.cybr-status.offline { color: var(--text-secondary); }
+.cybr-status.offline::before { background: var(--text-secondary); }
+.cybr-status.error   { color: var(--negative-accent); }
+.cybr-status.error::before   { background: var(--negative-accent); box-shadow: 0 0 5px var(--negative-accent); }
+
+/* ===== Badge (small mono tag) ===== */
+.cybr-badge {
+    background: rgba(6, 245, 248, 0.1);
+    color: var(--primary-accent);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(6, 245, 248, 0.3);
+    margin-right: 0.5rem;
+    display: inline-block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-digital);
+    font-size: 0.8rem;
+}

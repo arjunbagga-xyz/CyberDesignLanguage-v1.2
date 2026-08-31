@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyberpunk DL — AI Agent Chat Example</title>
+<link rel="stylesheet" href="../css/cyberpunk.css">
+<style>
+  /* Local-only: point the bundled fonts at the package's top-level fonts/ folder
+     (on the CDN the CSS resolves these relative to itself). Remove if you host the
+     fonts next to the CSS instead. */
+  @font-face { font-family: 'CyberwayRiders'; src: url('../fonts/Cyberway Riders.otf') format('opentype'); }
+  @font-face { font-family: 'DSDigital'; src: url('../fonts/digital-7.ttf') format('truetype'); }
+  body { padding: 2rem; max-width: 760px; margin: 0 auto; }
+  h1 { font-family: var(--font-cyber); color: var(--primary-accent); text-transform: uppercase; letter-spacing: 2px; }
+  .msg { margin-bottom: 1rem; }
+  .msg.user .bubble { border-left-color: var(--primary-accent); }
+  .msg.agent .bubble { border-left-color: var(--secondary-accent); }
+  .bubble { background: var(--background-light); border: 1px solid var(--border-color); border-left: 4px solid; border-radius: 0 4px 4px 0; padding: 0.75rem 1rem; }
+  .who { font-family: var(--font-digital); font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 0.35rem; }
+  .msg.user .who { color: var(--primary-accent); }
+  .msg.agent .who { color: var(--secondary-accent); }
+  .composer { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
+  .composer .cybr-input { flex-grow: 1; }
+</style>
+</head>
+<body>
+  <h1>// AGENT CONSOLE</h1>
+
+  <div class="msg user">
+    <div class="who">OPERATOR</div>
+    <div class="bubble">Run the weekly rebalance and show me the drift.</div>
+  </div>
+
+  <div class="msg agent">
+    <div class="who">AGENT // CYPHER</div>
+    <div class="bubble">
+      Rebalance complete. Portfolio drift was <span class="text-positive font-mono">+0.8%</span> toward BTC;
+      trimmed to target. <span class="text-secondary">3 orders executed, 0 errors.</span>
+      <div class="row" style="margin-top:.75rem; display:flex; gap:.5rem;">
+        <button class="cybr-btn btn-positive" data-text="APPROVE">APPROVE</button>
+        <button class="cybr-btn btn-negative" data-text="REVERT">REVERT</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cybr-alert info"><strong class="font-cyber">INFO:</strong> Agent sandbox active. All actions require operator sign-off.</div>
+
+  <div class="composer">
+    <input class="cybr-input" placeholder="Instruct the agent...">
+    <button class="cybr-btn action glow" data-text="SEND">SEND</button>
+  </div>
+</body>
+</html>
